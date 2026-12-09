@@ -217,9 +217,11 @@ label {
 }
 .product-card {
     padding: 15px;
-    border: 1px solid var(--darkbrown);
+    border: 2px solid var(--darkbrown);
+    background-color: var(--carmel);
     border-radius: 8px;
     width: 250px;
+    text-align: center;
 }
 /*ID selectors*/
 #loaf-products, 
