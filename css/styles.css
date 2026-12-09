@@ -1,4 +1,4 @@
-/*550px breaking point for nav links*/
+/*720px breaking point for nav links*/
 /*element selectors*/
 *,
 *::before,
@@ -84,7 +84,7 @@ img {
 label {
     font-size: 1rem;
 }
-@media (min-width: 550px) {
+@media (min-width: 720px) {
     h1 {
         font-size: 2.5rem;
     }
@@ -132,7 +132,7 @@ label {
     background-color: var(--darkbrown);
     transition: background-color 0.2s, color 0.2s;
 }
-@media (min-width: 550px) {
+@media (min-width: 720px) {
     .nav-link ul{
         flex-direction: row;
         gap: 25px;
