@@ -31,6 +31,6 @@ function displayProducts(categoryLetter, containerId) {
             `).join("");
             document.getElementById(containerId).innerHTML = productCards;
 }
-displayProducts("a", "loaf");
-displayProducts("b", "pastry");
-displayProducts("c", "cake");
+displayProducts("a", "loaf-products");
+displayProducts("b", "pastry-products");
+displayProducts("c", "cake-products");

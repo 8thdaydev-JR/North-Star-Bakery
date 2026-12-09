@@ -222,9 +222,9 @@ label {
     width: 250px;
 }
 /*ID selectors*/
-#loaf, 
-#pastry,
-#cake {
+#loaf-products, 
+#pastry-products,
+#cake-products {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
