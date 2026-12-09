@@ -24,7 +24,7 @@ body{
 main {
     width: 100%;
     max-width: 1100px;
-    margin: 0;
+    margin: 0 auto;
     padding: 20px;
 }
 h1, h2, h3 {
@@ -215,4 +215,20 @@ label {
 .required-input:valid {
     background-color: var(--sagegreen);
 }
+.product-card {
+    padding: 15px;
+    border: 1px solid var(--darkbrown);
+    border-radius: 8px;
+    width: 250px;
+}
 /*ID selectors*/
+#loaf, 
+#pastry,
+#cake {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    max-width:790px;
+    margin: 0 auto;
+}
