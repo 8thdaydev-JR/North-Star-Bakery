@@ -8,7 +8,7 @@ box-sizing: border-box;
 :root {
     --cream: #f8f1e7;
     --darkbrown: #251600;
-    --carmel: #c58b55;
+    --caramel: #c58b55;
     --sagegreen: #879078;
     --cranberry: #702d3c;
 }
@@ -41,20 +41,24 @@ h1 {
     font-size: 2rem;
 }
 h2 {
-    text-decoration: underline 2px var(--carmel);
+    text-decoration: underline 2px var(--caramel);
     font-size: 1.5rem;
 }
 h3 {
     text-decoration: underline 2px var(--sagegreen);
     font-size: 1.25rem;
 }
-input:required:invalid {
-    background-color: var(--carmel);
+input:required:invalid, 
+textarea:required:invalid,
+select:required:invalid {
+    background-color: var(--cream);
     border: 2px solid var(--cranberry);
     box-shadow: 0 0 5px rgba(112, 45, 60, 0.5);
 }
-input:required:valid {
-    background-color: var(--carmel);
+input:required:valid,
+textarea:required:valid,
+select:required:valid {
+    background-color: var(--cream);
     border: 2px solid var(--sagegreen);
     box-shadow: 0 0 5px rgba(135, 144, 120, 0.5);
 }
@@ -62,15 +66,6 @@ textarea {
     display: block;
     width: 100%;
     min-width: 0;
-}
-textarea:required:invalid {
-    background-color: var(--cream);
-    border: 2px solid var(--cranberry);
-    box-shadow: 0 0 5px rgba(112, 45, 60, 0.5);
-}textarea:required:valid {
-    background-color: var(--cream);
-    border: 2px solid var(--sagegreen);
-    box-shadow: 0 0 5px rgba(135, 144, 120, 0.5);
 }
 header {
     border-bottom: 2px solid var(--carmel);
@@ -207,35 +202,21 @@ label {
 .request-form {
     border: 4px solid var(--darkbrown);
     display: grid;
-    grid-template-columns: 0% 1fr 0%;
+    grid-template-columns: 1fr;
+    padding: 20px;
 }
 .personal-info {
     border-bottom: 3px dotted var(--darkbrown);
-    grid-column: 2;
-}
-.required-info:invalid {
-    text-decoration: underline 2px var(--cranberry);
-}
-.required-info:valid {
-    text-decoration: underline 2px var(--sagegreen);
-}
-.product-details {
-    grid-column: 2;
 }
 .submit-btn{
     max-width: 200px;
-    grid-column: 2;
     padding: 10px 10px;
     margin: 10px 10px;
-}
-.required-input:valid {
-    background-color: var(--cream);
-    border: 2px solid var(--sagegreen);
 }
 .product-card {
     padding: 15px;
     border: 2px solid var(--darkbrown);
-    background-color: var(--carmel);
+    background-color: var(--caramel);
     border-radius: 8px;
     width: 250px;
     text-align: center;
@@ -266,6 +247,9 @@ label {
 }
 .accordion-content.active {
     display: block;
+}
+.hidden {
+    display: none;
 }
 /*ID selectors*/
 #loaf-products, 

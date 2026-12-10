@@ -3,6 +3,7 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width", initial-scale="1.0">
+        <script src="js/cart.js" defer></script>
         <script src="js/index.js" defer></script>
         <title>North Star Bakery</title>
         <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -30,19 +31,33 @@
             </nav>
         </header>
         <main id="main-content">
-            <form>
-                <h2>Your Cart</h2>
-                <p>Items in your cart:</p>
-                <div id="cart-items"></div>
-                <p>Total: $<span id="cart-total">0.00</span></p>
+            <form id="preoprder-form">
+                <section class="cart">
+                    <h2>Your Cart</h2>
+                    <p>Items in your cart:</p>
+                    <ul id="cart-items"></ul>
+                    <p>Total: $<span id="cart-total">0.00</span></p>
+                </section>
                 <section class="checkout">
-                <h2>Personal Information</h2>
-                <label for="full-name" class="required-info">Full Name (First and Last)</label>
-                <input type="text" id="full-name" name="full-name" class="required-info" required placeholder="e.g. John Doe"><br>
-                <label for="phone-number" class="required-info">Phone Number</label>
-                <input type="tel" id="phone-number" name="phone-number" class="required-info" required placeholder="e.g. (123)456-7890"><br>
-                <label for="pickup-date" class="required-info">Pickup Date</label>
-                <input type="date" id="pickup-date" name="pickup-date" class="required-info" required>
+                    <h2>Personal Information</h2>
+                    <label for="full-name" class="required-info">Full Name (First and Last):</label>
+                    <input type="text" id="full-name" name="full-name" class="required-info" required placeholder="e.g. John Doe"><br>
+                    <label for="phone-number" class="required-info">Phone Number:</label>
+                    <input type="tel" id="phone-number" name="phone-number" class="required-info" required placeholder="e.g. (123)456-7890"><br>
+                    <label for="pickup-date" class="required-info">Pickup Date:</label>
+                    <input type="date" id="pickup-date" name="pickup-date" class="required-info" required>
+                </section>
+                <section class="allergy-info">
+                    <label for="allergy" class="required-info">Allergy Concerns (If "yes", please describe):</label>
+                    <select id="allergy" name="allergy" required>
+                        <option value="">--Select--</option>
+                        <option value="Yes">Yes</option>
+                        <option value="No">None</option>
+                    </select>
+                    <div id="allergy-details" class="hidden">
+                        <label for="allergy-notes">Please list allergies:</label>
+                        <textarea id="allergy-notes" name="allergy-notes" rows="2" cols="40" maxlength="500"></textarea>  
+                    </div>
                 </section>
                 <button type="submit">Send Pre-Order</button>
             </form>
