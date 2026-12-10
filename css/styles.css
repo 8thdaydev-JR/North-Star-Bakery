@@ -246,7 +246,6 @@ label {
     justify-content: center;
     gap: 10px;
     cursor: pointer;
-    decoration: none;
     border: none;
     background-color: var(--cream);
 }
