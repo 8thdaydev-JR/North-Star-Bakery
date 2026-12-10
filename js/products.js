@@ -34,3 +34,27 @@ function displayProducts(categoryLetter, containerId) {
 displayProducts("a", "loaf-products");
 displayProducts("b", "pastry-products");
 displayProducts("c", "cake-products");
+
+const headers = document.querySelectorAll(".accordion-btn");
+const accordionContent = document.querySelectorAll(".accordion-content");
+
+headers.forEach((header, index) => {
+    header.addEventListener('click', function() {
+        const body =accordionContent[index];
+        const isActive = body.classList.contains('active');
+        accordionContent.forEach(content => {
+            content.classList.remove('active');
+        });
+    headers.forEach(item => {
+        item.querySelector('.accordion-icon').textContent = '＋';
+        item.querySelector('.accordion-text').textContent = 'click to expand';
+    })
+    if (!isActive) {
+        body.classList.add('active');
+        header.querySelector('.accordion-icon').textContent = 'x';
+        header.querySelector('.accordion-text').textContent = 'click to Collapse';
+    }
+    });
+});
+console.log(headers.length);
+console.log(accordionContent.length);
