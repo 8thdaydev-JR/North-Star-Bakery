@@ -10,7 +10,7 @@ box-sizing: border-box;
     --darkbrown: #251600;
     --carmel: #c58b55;
     --sagegreen: #879078;
-    --cranberry: #702d3b;
+    --cranberry: #702d3c;
 }
 body {
     margin: 0;
@@ -48,16 +48,29 @@ h3 {
     text-decoration: underline 2px var(--sagegreen);
     font-size: 1.25rem;
 }
-input:required {
+input:required:invalid {
     background-color: var(--carmel);
+    border: 2px solid var(--cranberry);
+    box-shadow: 0 0 5px rgba(112, 45, 60, 0.5);
+}
+input:required:valid {
+    background-color: var(--carmel);
+    border: 2px solid var(--sagegreen);
+    box-shadow: 0 0 5px rgba(135, 144, 120, 0.5);
 }
 textarea {
     display: block;
     width: 100%;
     min-width: 0;
 }
-textarea:required {
-    background-color: var(--carmel);
+textarea:required:invalid {
+    background-color: var(--cream);
+    border: 2px solid var(--cranberry);
+    box-shadow: 0 0 5px rgba(112, 45, 60, 0.5);
+}textarea:required:valid {
+    background-color: var(--cream);
+    border: 2px solid var(--sagegreen);
+    box-shadow: 0 0 5px rgba(135, 144, 120, 0.5);
 }
 header {
     border-bottom: 2px solid var(--carmel);
@@ -200,8 +213,11 @@ label {
     border-bottom: 3px dotted var(--darkbrown);
     grid-column: 2;
 }
-.required-info {
+.required-info:invalid {
     text-decoration: underline 2px var(--cranberry);
+}
+.required-info:valid {
+    text-decoration: underline 2px var(--sagegreen);
 }
 .product-details {
     grid-column: 2;
@@ -213,7 +229,8 @@ label {
     margin: 10px 10px;
 }
 .required-input:valid {
-    background-color: var(--sagegreen);
+    background-color: var(--cream);
+    border: 2px solid var(--sagegreen);
 }
 .product-card {
     padding: 15px;
