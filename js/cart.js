@@ -66,3 +66,57 @@ allergySelect.addEventListener('change', function() {
 
 loadCart();
 renderCart();
+
+const form = document.querySelector('#form');
+const email = document.getElementById('email');
+const firstName = document.getElementById('first-name');
+const lastName = document.getElementById('last-name');
+const details = document.getElementById('item-details');
+const selector = document.getElementById('allergy');
+const phone = document.getElementById('phone-number');
+
+form.addEventListener('submit', function(event) {
+    event.preventDefault();
+    clearError(email.id);
+    clearError(firstName.id);
+    clearError(lastName.id);
+    clearError(selector.id);
+    clearError(allergen.id);
+    clearError(date.id);
+    clearError(phone.id);
+
+    let isValid = true;
+
+
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+    const phonePattern = /^\(?\d{3}\)?[-.\s]?\d{3}[-.\s]?\d{4}$/;
+    if (email.value.trim() === "") {
+        showError(email.id, 'Email is required');
+        isValid = false;
+    } else if (!emailPattern.test(email.value.trim())) {
+        showError(email.id, 'Please enter a vaild email address');
+        isValid = false;
+    }
+    if (phone.value.trim() === "") {
+        showError(phone.id, 'Phone number is required');
+        isValid = false;
+    } else if (!phonePattern.test(phone.value.trim())) {
+        showError(phone.id, 'Please enter a valid email address');
+        isValid = false;
+    }
+    if (firstName.value.trim() === "") {
+        showError(firstName.id, 'First name is required');
+        isValid = false;
+    }
+    if (lastName.value.trim() === "") {
+        showError(lastName.id, 'Last name is required');
+        isValid = false;
+    }
+    if (selector.value === "") {
+        showError(selector.id, 'Please select an inquiry type');
+        isValid = false
+    }
+    if (isValid) {
+        form.submit();
+    }
+})

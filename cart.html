@@ -3,8 +3,8 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width", initial-scale="1.0">
+        <script src="js/validation.js" defer></script>
         <script src="js/cart.js" defer></script>
-        <script src="js/index.js" defer></script>
         <title>North Star Bakery</title>
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,7 +17,7 @@
             <section class="header">
                 <img src="images/bakery-logo_c.png" width="200" height="auto" alt="North Star Bakery logo">
                 <!--logo-->
-                <h1>Your Cart</h1>
+                <h1>Cart</h1>
             </section>
             <a href="#main-content" class="mc-link">Skip to content</a>
             <nav class="nav-link" aria-label="primary">
@@ -26,12 +26,12 @@
                     <li><a href="products.html">Bakery Products</a></li>
                     <li><a href="about.html">About Us</a></li>
                     <li><a href="contact.html">Contact Us</a></li>
-                    <li><a href="cart.html" aria-current="page">Your Cart</a></li>
+                    <li><a href="cart.html" aria-current="page">Pre-order</a></li>
                 </ul>
             </nav>
         </header>
         <main id="main-content">
-            <form id="preoprder-form">
+            <form action="/submit_contact" method="post" class="request-form" id="form" novalidate>
                 <section class="cart">
                     <h2>Your Cart</h2>
                     <p>Items in your cart:</p>
@@ -40,26 +40,36 @@
                 </section>
                 <section class="checkout">
                     <h2>Personal Information</h2>
-                    <label for="full-name" class="required-info">Full Name (First and Last):</label>
-                    <input type="text" id="full-name" name="full-name" class="required-info" required placeholder="e.g. John Doe"><br>
-                    <label for="phone-number" class="required-info">Phone Number:</label>
-                    <input type="tel" id="phone-number" name="phone-number" class="required-info" required placeholder="e.g. (123)456-7890"><br>
-                    <label for="pickup-date" class="required-info">Pickup Date:</label>
-                    <input type="date" id="pickup-date" name="pickup-date" class="required-info" required>
+                     <label for="first-name" class="required-info">First Name:</label>
+                            <input type="text" id="first-name" name="first-name" class="required-input" required placeholder="e.g. John"><br>
+                            <span class="error-message" id="first-name-error"></span><br>
+                        <label for="last-name" class="required-info">Last Name:</label>
+                            <input type="text" id="last-name" name="last-name" class="required-input" required placeholder="e.g. Doe"><br>
+                            <span class="error-message" id="last-name-error"></span><br>
+                        <label for="email" class="required-info">Email:</label>
+                            <input type="email" id="email" name="email" class="required-input" required placeholder="e.g. johndoe@email.com"><br>
+                            <span class="error-message" id="email-error"></span><br>
+                        <label for="phone-number" class="required-info">Phone Number:</label>
+                            <input type="tel" id="phone-number" name="phone-number" class="required-info" required placeholder="e.g. (123)456-7890"><br>
+                            <span class="error-message" id="phone-number-error"></span><br>
+                        <label for="date" class="required-info">Pickup Date:</label>
+                            <input type="date" id="date" name="pickup-date" class="required-info" required>
+                            <span class="error-message" id="date-error"></span><br>
                 </section>
                 <section class="allergy-info">
                     <label for="allergy" class="required-info">Allergy Concerns (If "yes", please describe):</label>
-                    <select id="allergy" name="allergy" required>
-                        <option value="">--Select--</option>
-                        <option value="Yes">Yes</option>
-                        <option value="No">None</option>
-                    </select>
+                        <select id="allergy" name="allergy" required>
+                            <option value="">--Select--</option>
+                            <option value="Yes">Yes</option>
+                            <option value="No">None</option>
+                        </select>
                     <div id="allergy-details" class="hidden">
                         <label for="allergy-notes">Please list allergies:</label>
-                        <textarea id="allergy-notes" name="allergy-notes" rows="2" cols="40" maxlength="500"></textarea>  
+                            <textarea id="allergy-notes" name="allergy-notes" rows="2" cols="40" maxlength="500"></textarea>
+                            <span class="error-message" id="allergy-notes-error"></span>
                     </div>
                 </section>
-                <button type="submit">Send Pre-Order</button>
+                <button type="submit" id="submit-btn">Send Pre-Order</button>
             </form>
         </main>
         <footer>

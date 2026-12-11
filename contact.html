@@ -3,8 +3,8 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width", initial-scale="1.0">
-        <script src="js/index.js" defer></script>
-        <script src="js/cart.js" defer></script>
+        <script src="js/validation.js" defer></script>
+        <script src="js/form.js" defer></script>
         <title>North Star Bakery</title>
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -26,7 +26,7 @@
                     <li><a href="products.html">Bakery Products</a></li>
                     <li><a href="about.html">About Us</a></li>
                     <li><a href="contact.html" aria-current="page">Contact Us</a></li>
-                    <li><a href="cart.html">Your Cart</a></li>
+                    <li><a href="cart.html">Pre-order</a></li>
                 </ul>
             </nav>
         </header>
@@ -34,33 +34,49 @@
             <section>
             <h2>Inquiry</h2>
             <!--inquiry and pre-request form-->
-                <form action="/submit_contact" method="post" class="request-form">
+                <form action="/submit_contact" method="post" class="request-form" id="form" novalidate>
                     <section class="personal-info">
                         <h3>Personal Info:</h3>
-                        <label for="full_name" class="required-info">Full Name (First and Last):</label>
-                            <input type="text" id="full_name" name="full_name" class="required-input" required placeholder="e.g. John Doe"><br>
-                            <label for="email" class="required-info">Email:</label>
+                        <label for="first-name" class="required-info">First Name:</label>
+                            <input type="text" id="first-name" name="first-name" class="required-input" required placeholder="e.g. John"><br>
+                            <span class="error-message" id="first-name-error"></span><br>
+                        <label for="last-name" class="required-info">Last Name:</label>
+                            <input type="text" id="last-name" name="last-name" class="required-input" required placeholder="e.g. Doe"><br>
+                            <span class="error-message" id="last-name-error"></span><br>
+                        <label for="email" class="required-info">Email:</label>
                             <input type="email" id="email" name="email" class="required-input" required placeholder="e.g. johndoe@email.com"><br>
+                            <span class="error-message" id="email-error"></span><br>
                     </section>
-                    <section class="personal-info">
-                        <h3 class="required-info">Your request:</h3>
-                        <label>Pre-order:
-                            <input type="radio" name="form_options" value="pre-order" required>
-                        </label><br>
-                        <label>Inquiry:
-                            <input type="radio" name="form_options" value="inquiry">
-                        </label>
+                    <section class="inquiry-type">
+                        <h3>Inquiry Details:</h3>
+                        <label for="inquiry-select" class="required-info">Inquiry type:</label>
+                            <select id="inquiry-select" name="inquiry-select" required>
+                                <option value="">--Select--</option>
+                                <option value="pre-order">Pre-order</option>
+                                <option value="allergy">Allergy</option>
+                                <option value="inquiry">General</option>
+                            </select>
+                            <span class="error-message" id="inquiry-select-error"></span><br>
+                            <div id="allergies" class="hidden">
+                                <label for="allergy-check">Allergy Specifications:</label>
+                                <textarea id="allergy-check" name="allergy-check" rows="2" cols="40" maxlength="500" placeholder="Please list specific allergens here, separated by a comma ',' "></textarea>
+                                <span class="error-message" id="allergy-check-error"></span><br>
+                            </div>
                     </section>
                     <section class="product-details">
                         <h3>Details:</h3>
-                        <label>Date:
-                            <input type="date" name="date">
-                        </label><br>
-                        <label class="required-info">Inquiry Details: (5-500 characters):
-                            <textarea name="item_details" rows="4" cols="40" minlength="5" maxlength="500" class="required-input" required placeholder="Please place your inquiry here"></textarea>
-                        </label><br>
+                        <div id="date-selector" class="hidden">
+                        <label>Date:</label>
+                            <input type="date" id="date" name="date">
+                            <span class="error-message" id="date-error"></span><br>
+                        </div>    
+                        <br>
+                        <label class="required-info">Inquiry Details: (5-500 characters):</label>
+                            <textarea name="item_details" id="item-details" rows="4" cols="40" minlength="5" maxlength="500" class="required-input" required placeholder="Please place your inquiry here"></textarea>
+                            <span class="error-message" id="item-details-error"></span><br>
+                        <br>
                         </section>
-                    <button type="submit" class="submit-btn">Send order/inquiry</button>                  
+                    <button type="submit" class="submit-btn" id="submit-btn">Send order/inquiry</button>                  
                 </form>
             </section>
             <section>
