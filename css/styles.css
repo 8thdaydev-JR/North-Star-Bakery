@@ -55,9 +55,9 @@ select:required:invalid {
     border: 2px solid var(--cranberry);
     box-shadow: 0 0 5px rgba(112, 45, 60, 0.5);
 }
-input:required:valid,
-textarea:required:valid,
-select:required:valid {
+input:required:valid:not(.input-error),
+textarea:required:valid:not(.input-error),
+select:required:valid:not(.input-error) {
     background-color: var(--cream);
     border: 2px solid var(--sagegreen);
     box-shadow: 0 0 5px rgba(135, 144, 120, 0.5);
@@ -250,6 +250,10 @@ label {
 }
 .hidden {
     display: none;
+}
+.error-message {
+    text-decoration: underline 2px var(--cranberry);
+    color: var(--cranberry);
 }
 /*ID selectors*/
 #loaf-products, 

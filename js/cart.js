@@ -5,13 +5,16 @@ function saveCart() {
 }
 function renderCart() {
     const cartItemsContainer = document.getElementById('cart-items');
+    const cartTotal = document.getElementById('cart-total');
 
-    if (!cartItemsContainer) return;
+    if (!cartItemsContainer || !cartTotal) return;
 
     const cartHTML = cart.map((item, index) => `
         <li>${item.name} - $${item.price.toFixed(2)}
         <button type="button" class="remove-btn" data-index="${index}">Remove</button></li>`).join("");
         cartItemsContainer.innerHTML = cartHTML;
+        const total = cart.reduce((total, item) => total + item.price, 0);
+        cartTotal.textContent = total.toFixed(2);
 }
 function addToCart(productId) {
     const product = products.find(item => item.id === productId);
@@ -71,19 +74,20 @@ const form = document.querySelector('#form');
 const email = document.getElementById('email');
 const firstName = document.getElementById('first-name');
 const lastName = document.getElementById('last-name');
-const details = document.getElementById('item-details');
-const selector = document.getElementById('allergy');
 const phone = document.getElementById('phone-number');
+const date = document.getElementById('date');
+const cartData = document.getElementById('cart-data');
 
 form.addEventListener('submit', function(event) {
     event.preventDefault();
     clearError(email.id);
     clearError(firstName.id);
     clearError(lastName.id);
-    clearError(selector.id);
-    clearError(allergen.id);
+    clearError(allergySelect.id);
+    clearError(allergyNotes.id);
     clearError(date.id);
     clearError(phone.id);
+    clearError(cartData.id)
 
     let isValid = true;
 
@@ -94,14 +98,18 @@ form.addEventListener('submit', function(event) {
         showError(email.id, 'Email is required');
         isValid = false;
     } else if (!emailPattern.test(email.value.trim())) {
-        showError(email.id, 'Please enter a vaild email address');
+        showError(email.id, 'Please enter a valid email address');
         isValid = false;
     }
     if (phone.value.trim() === "") {
         showError(phone.id, 'Phone number is required');
         isValid = false;
     } else if (!phonePattern.test(phone.value.trim())) {
-        showError(phone.id, 'Please enter a valid email address');
+        showError(phone.id, 'Please enter a valid phone number');
+        isValid = false;
+    }
+    if (date.value === "") {
+        showError(date.id, 'Please choose a pick-up date.')
         isValid = false;
     }
     if (firstName.value.trim() === "") {
@@ -112,11 +120,22 @@ form.addEventListener('submit', function(event) {
         showError(lastName.id, 'Last name is required');
         isValid = false;
     }
-    if (selector.value === "") {
-        showError(selector.id, 'Please select an inquiry type');
+    if (allergySelect.value === "") {
+        showError(allergySelect.id, 'Please select an inquiry type');
         isValid = false
     }
+    if (allergySelect.value === "Yes") {
+        if (allergyNotes.value.trim() === "") {
+            showError(allergyNotes.id, 'Please list allergy concerns');
+            isValid = false;
+        }
+    }
+    if (cart.length === 0) {
+        showError(cartData.id, 'No items in cart');
+        isValid = false;
+    }
     if (isValid) {
+        cartData.value = JSON.stringify(cart);
         form.submit();
     }
 })

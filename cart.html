@@ -37,6 +37,7 @@
                     <p>Items in your cart:</p>
                     <ul id="cart-items"></ul>
                     <p>Total: $<span id="cart-total">0.00</span></p>
+                    <span class="error-message" id="cart-data-error"></span>
                 </section>
                 <section class="checkout">
                     <h2>Personal Information</h2>
@@ -63,6 +64,7 @@
                             <option value="Yes">Yes</option>
                             <option value="No">None</option>
                         </select>
+                        <span class="error-message" id="allergy-error"></span>
                     <div id="allergy-details" class="hidden">
                         <label for="allergy-notes">Please list allergies:</label>
                             <textarea id="allergy-notes" name="allergy-notes" rows="2" cols="40" maxlength="500"></textarea>
@@ -70,6 +72,7 @@
                     </div>
                 </section>
                 <button type="submit" id="submit-btn">Send Pre-Order</button>
+                <input type="hidden" id="cart-data" name="cart-data">
             </form>
         </main>
         <footer>

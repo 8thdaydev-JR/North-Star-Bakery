@@ -12,6 +12,7 @@ inquirySelect.addEventListener('change', function() {
         allergies.classList.add('hidden');
         allergen.required = false;
         allergen.value = "";
+        clearError(allergen.id);
     }
     if (inquirySelect.value === "pre-order") {
         dateSelector.classList.remove('hidden');
@@ -20,6 +21,7 @@ inquirySelect.addEventListener('change', function() {
         dateSelector.classList.add('hidden');
         date.required = false;
         date.value = "";
+        clearError(date.id);
     }
 });
 const form = document.querySelector('#form');
@@ -27,8 +29,6 @@ const email = document.getElementById('email');
 const firstName = document.getElementById('first-name');
 const lastName = document.getElementById('last-name');
 const details = document.getElementById('item-details');
-const selector = document.getElementById('inquiry-select');
-const phone = document.getElementById('phone-number');
 
 form.addEventListener('submit', function(event) {
     event.preventDefault();
@@ -36,28 +36,19 @@ form.addEventListener('submit', function(event) {
     clearError(firstName.id);
     clearError(lastName.id);
     clearError(details.id);
-    clearError(selector.id);
+    clearError(inquirySelect.id);
     clearError(allergen.id);
     clearError(date.id);
-    clearError(phone.id);
 
     let isValid = true;
 
 
     const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
-    const phonePattern = /^\(?\d{3}\)?[-.\s]?\d{3}[-.\s]?\d{4}$/;
     if (email.value.trim() === "") {
         showError(email.id, 'Email is required');
         isValid = false;
     } else if (!emailPattern.test(email.value.trim())) {
-        showError(email.id, 'Please enter a vaild email address');
-        isValid = false;
-    }
-    if (phone.value.trim() === "") {
-        showError(phone.id, 'Phone number is required');
-        isValid = false;
-    } else if (!phonePattern.test(phone.value.trim())) {
-        showError(phone.id, 'Please enter a valid email address');
+        showError(email.id, 'Please enter a valid email address');
         isValid = false;
     }
     if (firstName.value.trim() === "") {
@@ -72,17 +63,17 @@ form.addEventListener('submit', function(event) {
         showError(details.id, 'Please provide inquiry');
         isValid = false;
     }
-    if (selector.value === "") {
-        showError(selector.id, 'Please select an inquiry type');
+    if (inquirySelect.value === "") {
+        showError(inquirySelect.id, 'Please select an inquiry type');
         isValid = false
     }
-    if (selector.value === "allergy") {
+    if (inquirySelect.value === "allergy") {
         if (allergen.value.trim() === "") {
             showError(allergen.id, 'Please list allergy concerns with a comma (,) between items');
             isValid = false;
         }
     }
-    if (selector.value === "pre-order") {
+    if (inquirySelect.value === "pre-order") {
         if (date.value === "") {
             showError(date.id, 'please select a valid date');
             isValid = false;
